@@ -27,6 +27,15 @@ export const Media: CollectionConfig = {
       },
     },
     {
+      // DB column media.alt_en, added by hand in Turso on 04.12.2026 (push:true does not create columns there).
+      name: 'altEn',
+      type: 'text',
+      label: 'Alt text (EN)',
+      admin: {
+        description: 'Același text alternativ, în engleză. Se folosește când vizitatorul alege limba EN; dacă e gol, rămâne cel în română.',
+      },
+    },
+    {
       name: 'caption',
       type: 'text',
       label: 'Legendă',

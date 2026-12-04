@@ -80,6 +80,9 @@ export const Projects: CollectionConfig = {
             { name: 'title', type: 'text', label: 'Titlu' },
             { name: 'description', type: 'textarea', label: 'Descriere scurta',
               admin: { description: 'Apare pe cardul din lista de proiecte.' } },
+            // DB columns projects.card_tagline / card_tagline_en, added by hand in Turso on 04.12.2026.
+            { name: 'cardTagline', type: 'text', label: 'Linie pe cardul de pe prima pagina',
+              admin: { description: 'O linie scurta sub titlu, pe cardul din „Proiecte recente" (prima pagina). Ex: 200K+ participanti in doua zile. Optional.' } },
             { name: 'location', type: 'text', label: 'Locatie' },
             { name: 'context', type: 'textarea', label: 'Context',
               admin: { description: 'Contextul proiectului: ce a fost evenimentul.' } },
@@ -97,6 +100,8 @@ export const Projects: CollectionConfig = {
               admin: { description: 'Leave empty to keep only the Romanian version.' } },
             { name: 'descriptionEn', type: 'textarea', label: 'Short description',
               admin: { description: 'Shown on the project card in the listing page.' } },
+            { name: 'cardTaglineEn', type: 'text', label: 'Homepage card line',
+              admin: { description: 'One short line under the title on the homepage "Recent Projects" card. Optional.' } },
             { name: 'locationEn', type: 'text', label: 'Location' },
             { name: 'contextEn', type: 'textarea', label: 'Context',
               admin: { description: 'Project context: what the event was about.' } },
