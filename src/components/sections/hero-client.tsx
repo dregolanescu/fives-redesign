@@ -145,7 +145,7 @@ function SlideContent({
   const ctaSecondaryUrl = slide.ctaSecondaryUrl || "/proiecte";
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-4xl">
       {subtitle && (
         <motion.p
           custom={0}
@@ -164,7 +164,9 @@ function SlideContent({
           variants={fadeUp}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-display text-white max-w-2xl"
+          // Line breaks typed in the CMS are kept (whitespace-pre-line); text-balance evens out the
+          // lines on narrow screens, so a short last word never ends up alone on its own row.
+          className="text-display text-white max-w-4xl whitespace-pre-line text-balance"
         >
           {headline}
         </motion.h1>

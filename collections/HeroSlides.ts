@@ -37,8 +37,8 @@ export const HeroSlides: CollectionConfig = {
           fields: [
             { name: 'subtitle', type: 'text', label: 'Subtitlu',
               admin: { description: 'Textul mic de deasupra titlului. Ex: „Productie tehnica de evenimente"' } },
-            { name: 'headline', type: 'text', label: 'Titlu principal',
-              admin: { description: 'Titlul mare din hero. Scurt si de impact.' } },
+            { name: 'headline', type: 'textarea', label: 'Titlu principal',
+              admin: { rows: 2, description: 'Titlul mare din hero. Scurt si de impact. Apasa Enter acolo unde vrei sa inceapa al doilea rand.' } },
             { name: 'description', type: 'textarea', label: 'Descriere',
               admin: { description: 'Textul explicativ de sub titlu (optional).' } },
             { name: 'ctaPrimaryText', type: 'text', label: 'Buton principal: text',
@@ -53,8 +53,8 @@ export const HeroSlides: CollectionConfig = {
           fields: [
             { name: 'subtitleEn', type: 'text', label: 'Subtitle',
               admin: { description: 'Small text above the headline. E.g. "Technical Event Production"' } },
-            { name: 'headlineEn', type: 'text', label: 'Headline',
-              admin: { description: 'Main hero title in English. Keep it short and impactful.' } },
+            { name: 'headlineEn', type: 'textarea', label: 'Headline',
+              admin: { rows: 2, description: 'Main hero title in English. Keep it short and impactful. Press Enter where the second line should start.' } },
             { name: 'descriptionEn', type: 'textarea', label: 'Description',
               admin: { description: 'Explanatory text below the headline (optional).' } },
             { name: 'ctaPrimaryTextEn', type: 'text', label: 'Primary button: text',
