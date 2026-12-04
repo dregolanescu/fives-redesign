@@ -21,16 +21,19 @@ import { COMPANY } from "@/lib/company";
 const capabilityIcons = [Volume2, Lightbulb, MonitorPlay, Layers];
 const capabilitySlugs = ["sunet", "lumini", "video", "scenotehnica"];
 
-// The three Managing Partners. `photo` is a file in /public/team (square, at least 400x400);
-// until the real portraits arrive, each card shows the partner's initials.
-const partners: Array<{ name: string; initials: string; photo: string | null }> = [
-  { name: "Sorin Dănescu", initials: "SD", photo: null },
-  { name: "Bogdan Kișescu", initials: "BK", photo: null },
-  { name: "Ionuț Dolănescu", initials: "ID", photo: null },
+// The three Managing Partners. Without portraits (FIVE'S may never send them, 04.12.2026) they are
+// set as names only, a finished layout with no photo slots. If all three get a `photo` (a file in
+// /public/team, square, at least 400x400), the section switches to round portraits by itself.
+const partners: Array<{ name: string; photo: string | null }> = [
+  { name: "Sorin Dănescu", photo: null },
+  { name: "Bogdan Kișescu", photo: null },
+  { name: "Ionuț Dolănescu", photo: null },
 ];
+const partnersHavePhotos = partners.every((partner) => Boolean(partner.photo));
 
 // Wide photo of the whole team on one of the stages built by FIVE'S, shown under the team paragraph.
-// Set to a file in /public/team (e.g. "/team/echipa-fives.jpg") once FIVE'S sends it; hidden while null.
+// Optional: set to a file in /public/team (e.g. "/team/echipa-fives.jpg") if FIVE'S sends one. While null,
+// nothing is rendered and the section simply ends with the paragraph about the team.
 const TEAM_GROUP_PHOTO: string | null = null;
 
 const principleIcons = [Target, Handshake, Sparkles, Leaf];
@@ -246,38 +249,48 @@ function TeamSection() {
           {t.about.team.body}
         </motion.p>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-3xl"
-        >
-          {partners.map((partner) => (
-            <motion.div key={partner.name} variants={staggerItem} className="text-center">
-              <div className="relative mx-auto w-32 h-32 mb-4">
-                <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-stone-200 to-stone-300">
-                  {partner.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+        {partnersHavePhotos ? (
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-3xl"
+          >
+            {partners.map((partner) => (
+              <motion.div key={partner.name} variants={staggerItem} className="text-center">
+                <div className="relative mx-auto w-32 h-32 mb-4">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-stone-200 to-stone-300">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={partner.photo}
+                      src={partner.photo as string}
                       alt={`${partner.name}, ${t.about.team.role}`}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover"
                     />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center" aria-hidden="true">
-                      <span className="text-2xl font-bold tracking-wide text-stone-500">{partner.initials}</span>
-                    </div>
-                  )}
+                  </div>
+                  <div className="absolute inset-0 rounded-full border-2 border-transparent hover:border-gold/30 transition-colors duration-300" />
                 </div>
-                <div className="absolute inset-0 rounded-full border-2 border-transparent hover:border-gold/30 transition-colors duration-300" />
-              </div>
-              <h3 className="font-bold text-base text-stone-900">{partner.name}</h3>
-              <p className="text-sm text-stone-500 mt-1">{t.about.team.role}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+                <h3 className="font-bold text-base text-stone-900">{partner.name}</h3>
+                <p className="text-sm text-stone-500 mt-1">{t.about.team.role}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-8 max-w-4xl"
+          >
+            {partners.map((partner) => (
+              <motion.div key={partner.name} variants={staggerItem} className="border-t-2 border-gold pt-5">
+                <h3 className="text-title font-bold text-stone-900">{partner.name}</h3>
+                <p className="text-label text-stone-500 mt-2">{t.about.team.role}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
 
         <motion.p
           custom={3}
