@@ -6,7 +6,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { projectCategoryLabels } from "@/lib/categories";
-import type { ResponsiveImage } from "@/lib/media";
+import { altFor, type ResponsiveImage } from "@/lib/media";
 
 type CategoryKey = "Toate" | "Corporate" | "Festival" | "Live" | "Sportiv" | "Artistic" | "Conferinta";
 
@@ -208,7 +208,7 @@ function ProjectCard({
             src={project.image.src}
             srcSet={project.image.srcSet}
             sizes={project.image.srcSet ? CARD_SIZES : undefined}
-            alt={project.image.alt || title}
+            alt={altFor(project.image, isEn ? "en" : "ro", title)}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

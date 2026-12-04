@@ -103,10 +103,10 @@ export function PrivacyPolicyContent() {
               <p>We work with providers that process data on our behalf, under contracts and the safeguards required by the GDPR:</p>
               <LegalList
                 items={[
-                  <><strong>Vercel Inc.</strong> (USA) — website hosting and image storage;</>,
-                  <><strong>Turso</strong> — the database behind the admin panel (editor accounts and site content);</>,
-                  <><strong>Resend</strong> — sending automated emails, such as password resets for editors;</>,
-                  <><strong>Google</strong> — only the map on the contact page and only if you choose to show it; Google acts as an independent controller for the data collected through the map.</>,
+                  <><strong>Vercel Inc.</strong> (USA): website hosting and image storage;</>,
+                  <><strong>Turso</strong>: the database behind the admin panel (editor accounts and site content);</>,
+                  <><strong>Resend</strong>: sending automated emails, such as password resets for editors;</>,
+                  <><strong>Google</strong>: only the map on the contact page and only if you choose to show it; Google acts as an independent controller for the data collected through the map.</>,
                 ]}
               />
               <p>Data may also be disclosed to public authorities when the law requires it.</p>
@@ -119,7 +119,7 @@ export function PrivacyPolicyContent() {
           body: (
             <p>
               Some of these providers have their headquarters or servers outside the European Economic Area, mainly in
-              the United States. Such transfers rely on the safeguards provided by the GDPR: the EU–US Data Privacy
+              the United States. Such transfers rely on the safeguards provided by the GDPR: the EU-US Data Privacy
               Framework for certified companies, or the Standard Contractual Clauses approved by the European
               Commission.
             </p>
@@ -132,13 +132,13 @@ export function PrivacyPolicyContent() {
             <>
               <LegalList
                 items={[
-                  "Access — to receive a copy of the data we hold about you;",
-                  "Rectification — to have inaccurate or incomplete data corrected;",
-                  "Erasure — to have your data deleted, in the cases provided by law;",
-                  "Restriction — to limit processing in certain situations;",
-                  "Portability — to receive your data in a structured, commonly used format;",
-                  "Objection — to object to processing based on our legitimate interest;",
-                  "Withdrawal of consent — at any time, without affecting processing done before the withdrawal.",
+                  "Access: to receive a copy of the data we hold about you;",
+                  "Rectification: to have inaccurate or incomplete data corrected;",
+                  "Erasure: to have your data deleted, in the cases provided by law;",
+                  "Restriction: to limit processing in certain situations;",
+                  "Portability: to receive your data in a structured, commonly used format;",
+                  "Objection: to object to processing based on our legitimate interest;",
+                  "Withdrawal of consent: at any time, without affecting processing done before the withdrawal.",
                 ]}
               />
               <p>
@@ -244,10 +244,10 @@ export function PrivacyPolicyContent() {
               <p>Lucrăm cu furnizori care prelucrează date în numele nostru, pe bază de contract și cu garanțiile cerute de GDPR:</p>
               <LegalList
                 items={[
-                  <><strong>Vercel Inc.</strong> (SUA) — găzduirea site-ului și stocarea imaginilor;</>,
-                  <><strong>Turso</strong> — baza de date a panoului de administrare (conturile editorilor și conținutul site-ului);</>,
-                  <><strong>Resend</strong> — trimiterea emailurilor automate, de exemplu resetarea parolei pentru editori;</>,
-                  <><strong>Google</strong> — doar harta de pe pagina de contact și doar dacă alegi să o afișezi; pentru datele colectate prin hartă, Google acționează ca operator independent.</>,
+                  <><strong>Vercel Inc.</strong> (SUA): găzduirea site-ului și stocarea imaginilor;</>,
+                  <><strong>Turso</strong>: baza de date a panoului de administrare (conturile editorilor și conținutul site-ului);</>,
+                  <><strong>Resend</strong>: trimiterea emailurilor automate, de exemplu resetarea parolei pentru editori;</>,
+                  <><strong>Google</strong>: doar harta de pe pagina de contact și doar dacă alegi să o afișezi; pentru datele colectate prin hartă, Google acționează ca operator independent.</>,
                 ]}
               />
               <p>Datele pot fi comunicate și autorităților publice, atunci când legea o cere.</p>
@@ -260,7 +260,7 @@ export function PrivacyPolicyContent() {
           body: (
             <p>
               Unii dintre acești furnizori au sediul sau servere în afara Spațiului Economic European, în special în
-              SUA. Transferurile se fac în baza garanțiilor prevăzute de GDPR: Cadrul UE–SUA privind protecția datelor
+              SUA. Transferurile se fac în baza garanțiilor prevăzute de GDPR: Cadrul UE-SUA privind protecția datelor
               (Data Privacy Framework), pentru companiile certificate, sau clauzele contractuale standard aprobate de
               Comisia Europeană.
             </p>
@@ -273,13 +273,13 @@ export function PrivacyPolicyContent() {
             <>
               <LegalList
                 items={[
-                  "Dreptul de acces — să primești o copie a datelor pe care le deținem despre tine;",
-                  "Dreptul la rectificare — să corectăm datele inexacte sau incomplete;",
-                  "Dreptul la ștergere — să ștergem datele, în cazurile prevăzute de lege;",
-                  "Dreptul la restricționare — să limităm prelucrarea în anumite situații;",
-                  "Dreptul la portabilitate — să primești datele într-un format structurat, folosit în mod curent;",
-                  "Dreptul la opoziție — să te opui prelucrării bazate pe interesul nostru legitim;",
-                  "Dreptul de a-ți retrage consimțământul — oricând, fără să afecteze prelucrarea făcută înainte de retragere.",
+                  "Dreptul de acces: să primești o copie a datelor pe care le deținem despre tine;",
+                  "Dreptul la rectificare: să corectăm datele inexacte sau incomplete;",
+                  "Dreptul la ștergere: să ștergem datele, în cazurile prevăzute de lege;",
+                  "Dreptul la restricționare: să limităm prelucrarea în anumite situații;",
+                  "Dreptul la portabilitate: să primești datele într-un format structurat, folosit în mod curent;",
+                  "Dreptul la opoziție: să te opui prelucrării bazate pe interesul nostru legitim;",
+                  "Dreptul de a-ți retrage consimțământul: oricând, fără să afecteze prelucrarea făcută înainte de retragere.",
                 ]}
               />
               <p>

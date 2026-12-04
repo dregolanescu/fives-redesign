@@ -41,9 +41,9 @@ export const HeroSlides: CollectionConfig = {
               admin: { description: 'Titlul mare din hero. Scurt si de impact.' } },
             { name: 'description', type: 'textarea', label: 'Descriere',
               admin: { description: 'Textul explicativ de sub titlu (optional).' } },
-            { name: 'ctaPrimaryText', type: 'text', label: 'Buton principal — text',
+            { name: 'ctaPrimaryText', type: 'text', label: 'Buton principal: text',
               admin: { description: 'Ex: „Solicita oferta"' } },
-            { name: 'ctaSecondaryText', type: 'text', label: 'Buton secundar — text',
+            { name: 'ctaSecondaryText', type: 'text', label: 'Buton secundar: text',
               admin: { description: 'Ex: „Vezi proiecte"' } },
           ],
         },
@@ -57,9 +57,9 @@ export const HeroSlides: CollectionConfig = {
               admin: { description: 'Main hero title in English. Keep it short and impactful.' } },
             { name: 'descriptionEn', type: 'textarea', label: 'Description',
               admin: { description: 'Explanatory text below the headline (optional).' } },
-            { name: 'ctaPrimaryTextEn', type: 'text', label: 'Primary button — text',
+            { name: 'ctaPrimaryTextEn', type: 'text', label: 'Primary button: text',
               admin: { description: 'E.g. "Get a Quote"' } },
-            { name: 'ctaSecondaryTextEn', type: 'text', label: 'Secondary button — text',
+            { name: 'ctaSecondaryTextEn', type: 'text', label: 'Secondary button: text',
               admin: { description: 'E.g. "View Projects"' } },
           ],
         },
@@ -67,9 +67,9 @@ export const HeroSlides: CollectionConfig = {
     },
 
     /* ── CTA links (shared — same pages for both languages) ── */
-    { name: 'ctaPrimaryUrl', type: 'text', label: 'Buton principal — link',
+    { name: 'ctaPrimaryUrl', type: 'text', label: 'Buton principal: link',
       admin: { placeholder: '/contact', description: 'Link-ul butonului principal. Cale relativa, ex: /contact' } },
-    { name: 'ctaSecondaryUrl', type: 'text', label: 'Buton secundar — link',
+    { name: 'ctaSecondaryUrl', type: 'text', label: 'Buton secundar: link',
       admin: { placeholder: '/proiecte', description: 'Link-ul butonului secundar. Cale relativa, ex: /proiecte' } },
 
     /* ── Sidebar controls ── */

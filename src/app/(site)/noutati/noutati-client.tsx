@@ -5,6 +5,9 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Calendar, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { articleCategoryLabel } from "@/lib/categories";
+import { altFor } from "@/lib/media";
+import type { Lang } from "@/lib/translations";
 
 export type ArticleItem = {
   slug: string;
@@ -15,7 +18,7 @@ export type ArticleItem = {
   category: string;
   publishedDate: string;
   readTime: number | null;
-  featuredImage?: { url: string } | null;
+  featuredImage?: { url: string; alt?: string; altEn?: string } | null;
 };
 
 const fadeUp = {
@@ -35,10 +38,10 @@ const staggerContainer = {
   visible: { transition: { staggerChildren: 0.1 } },
 };
 
-function CategoryBadge({ category }: { category: string }) {
+function CategoryBadge({ category, lang }: { category: string; lang: Lang }) {
   return (
     <span className="inline-block text-label text-gold bg-gold-muted px-3 py-1 rounded-full">
-      {category}
+      {articleCategoryLabel(lang, category)}
     </span>
   );
 }
@@ -64,7 +67,7 @@ function FeaturedCard({
   article: ArticleItem;
   readArticleLabel: string;
   readTimeLabel: string;
-  lang: string;
+  lang: Lang;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
@@ -80,13 +83,13 @@ function FeaturedCard({
           <div className="relative aspect-[16/9] lg:aspect-[4/3] rounded-lg overflow-hidden">
             <img
               src={imgSrc}
-              alt={title}
+              alt={altFor(article.featuredImage, lang, title)}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
           </div>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <CategoryBadge category={article.category} />
+              <CategoryBadge category={article.category} lang={lang} />
               <span className="text-label text-stone-400">
                 {article.readTime || 5} min {readTimeLabel}
               </span>
@@ -117,7 +120,7 @@ function ArticleCard({
   lang,
 }: {
   article: ArticleItem;
-  lang: string;
+  lang: Lang;
 }) {
   const imgSrc = article.featuredImage?.url || "/untold.jpg";
   const isEn = lang === "en";
@@ -131,13 +134,13 @@ function ArticleCard({
           <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-4">
             <img
               src={imgSrc}
-              alt={title}
+              alt={altFor(article.featuredImage, lang, title)}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
           </div>
           <div className="flex flex-col flex-1 space-y-3">
             <div className="flex items-center gap-3">
-              <CategoryBadge category={article.category} />
+              <CategoryBadge category={article.category} lang={lang} />
               <span className="text-label text-stone-400">{article.readTime || 5} min</span>
             </div>
             <h3 className="text-title font-bold text-stone-900 group-hover:text-gold-dark transition-colors duration-300 flex-1">
@@ -204,6 +207,7 @@ export function NoutatiClient({ articles }: { articles: ArticleItem[] }) {
         </section>
       )}
 
+      {rest.length > 0 && (
       <section className="section-padding-sm">
         <div className="container-wide">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
@@ -221,6 +225,7 @@ export function NoutatiClient({ articles }: { articles: ArticleItem[] }) {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

@@ -22,7 +22,11 @@ export default async function NoutatiPage() {
     readTime: doc.readTime,
     featuredImage:
       doc.featuredImage && typeof doc.featuredImage === "object" && doc.featuredImage.url
-        ? { url: doc.featuredImage.url }
+        ? {
+            url: doc.featuredImage.url,
+            alt: doc.featuredImage.alt || undefined,
+            altEn: doc.featuredImage.altEn || undefined,
+          }
         : null,
   }));
 

@@ -61,9 +61,19 @@ export function FinalCta() {
           variants={fadeUp}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-body-lg text-stone-400 mt-4 mb-10"
+          className="text-body-lg text-stone-400 mt-4"
         >
           {t.finalCta.body}
+        </motion.p>
+
+        <motion.p
+          custom={2}
+          variants={fadeUp}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="text-sm text-stone-500 mt-3 mb-10"
+        >
+          {t.finalCta.signature}
         </motion.p>
 
         <motion.div

@@ -6,12 +6,16 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ArrowLeft, MapPin, Calendar, Tag, Layers, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { categoryLabel as getCategoryLabel, serviceLabel } from "@/lib/categories";
-import type { ResponsiveImage } from "@/lib/media";
+import { altFor, type ResponsiveImage } from "@/lib/media";
+import { LocalizedHead } from "@/components/localized-head";
+import type { LocalizedMeta } from "@/lib/page-meta";
 
 export interface ProjectData {
   slug: string;
   category: string;
   year: string;
+  /** Tab title + meta description per language (CMS → SEO). */
+  meta: LocalizedMeta;
   heroImage: ResponsiveImage | null;
   title: string;
   titleEn: string | null;
@@ -82,6 +86,7 @@ function Lightbox({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const { lang } = useLanguage();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -156,7 +161,7 @@ function Lightbox({
         >
           <img
             src={img.full}
-            alt={img.image.alt || img.caption || ""}
+            alt={altFor(img.image, lang, img.caption || "")}
             className="max-w-full max-h-[80vh] object-contain rounded-lg"
           />
           {img.caption && (
@@ -206,6 +211,7 @@ export function ProjectClient({ project }: { project: ProjectData }) {
 
   return (
     <>
+      <LocalizedHead ro={project.meta.ro} en={project.meta.en} />
       {/* Hero */}
       <section data-theme="dark" className="relative">
         <div className="relative min-h-[500px] h-[70vh] w-full overflow-hidden">
@@ -214,7 +220,7 @@ export function ProjectClient({ project }: { project: ProjectData }) {
               src={project.heroImage.src}
               srcSet={project.heroImage.srcSet}
               sizes={project.heroImage.srcSet ? "100vw" : undefined}
-              alt={project.heroImage.alt || title}
+              alt={altFor(project.heroImage, lang, title)}
               fetchPriority="high"
               className="w-full h-full object-cover"
             />
@@ -355,7 +361,7 @@ export function ProjectClient({ project }: { project: ProjectData }) {
                     src={img.image.src}
                     srcSet={img.image.srcSet}
                     sizes={img.image.srcSet ? (isLoneLast ? GALLERY_WIDE_SIZES : GALLERY_SIZES) : undefined}
-                    alt={img.image.alt || img.caption || `${title} — ${i + 1}`}
+                    alt={altFor(img.image, lang, img.caption || `${title}: ${i + 1}`)}
                     loading="lazy"
                     decoding="async"
                     className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${isLoneLast ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"}`}

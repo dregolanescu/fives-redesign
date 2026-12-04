@@ -38,7 +38,7 @@ const resetEmailHTML = ({ token, user }: { token?: string; user?: { name?: strin
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resetare parolă — FIVE'S Admin</title>
+  <title>Resetare parolă | FIVE'S Admin</title>
 </head>
 <body style="margin:0;padding:0;background-color:#242422;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#242422;padding:40px 20px;">
@@ -139,7 +139,7 @@ export const Users: CollectionConfig = {
   auth: {
     forgotPassword: {
       generateEmailHTML: (args) => resetEmailHTML({ token: args?.token, user: args?.user }),
-      generateEmailSubject: () => "Resetare parolă — FIVE'S Admin",
+      generateEmailSubject: () => "Resetare parolă | FIVE'S Admin",
     },
   },
   fields: [
@@ -181,7 +181,7 @@ export const Users: CollectionConfig = {
       async ({ doc, operation, req }) => {
         if (operation === 'create') {
           req.payload.logger.info(
-            `[FIVE'S] Utilizator nou creat: ${doc.name} (${doc.email}) — rol: ${doc.role}`
+            `[FIVE'S] Utilizator nou creat: ${doc.name} (${doc.email}), rol: ${doc.role}`
           )
         }
       },

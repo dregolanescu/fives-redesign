@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
+import { staticMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contactează echipa FIVE'S pentru producția tehnică a evenimentului tău. Sunet, lumini, video și scenotehnică la cele mai înalte standarde.",
-};
+export const metadata: Metadata = staticMetadata("/contact");
 
 export default function ContactLayout({
   children,

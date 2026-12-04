@@ -23,7 +23,16 @@ export const Media: CollectionConfig = {
       type: 'text',
       label: 'Text alternativ',
       admin: {
-        description: 'Descrie imaginea în câteva cuvinte — apare când imaginea nu se încarcă și ajută la accesibilitate (SEO). Ex: „Sala FIVE\'S pregătită pentru eveniment"',
+        description: 'Descrie imaginea în câteva cuvinte: apare când imaginea nu se încarcă și ajută la accesibilitate (SEO). Ex: „Sala FIVE\'S pregătită pentru eveniment"',
+      },
+    },
+    {
+      // DB column media.alt_en, added by hand in Turso on 04.12.2026 (push:true does not create columns there).
+      name: 'altEn',
+      type: 'text',
+      label: 'Alt text (EN)',
+      admin: {
+        description: 'Același text alternativ, în engleză. Se folosește când vizitatorul alege limba EN; dacă e gol, rămâne cel în română.',
       },
     },
     {

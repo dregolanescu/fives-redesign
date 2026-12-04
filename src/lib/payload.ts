@@ -88,6 +88,7 @@ export async function getFeaturedProjects() {
     select: {
       slug: true, category: true, year: true, order: true, status: true, featuredHome: true,
       heroImage: true, title: true, titleEn: true, description: true, descriptionEn: true,
+      cardTagline: true, cardTaglineEn: true,
     },
   })
   return result.docs

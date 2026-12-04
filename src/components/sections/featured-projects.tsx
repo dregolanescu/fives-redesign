@@ -6,13 +6,16 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { categoryLabel } from "@/lib/categories";
-import type { ResponsiveImage } from "@/lib/media";
+import { altFor, type ResponsiveImage } from "@/lib/media";
 
 export interface FeaturedProjectItem {
   slug: string;
   title: string;
   titleEn: string | null;
   category: string;
+  /** One line under the card title (Projects fields `cardTagline` / `cardTaglineEn`, added with their DB columns). */
+  tagline: string | null;
+  taglineEn: string | null;
   /** 4:3 crops (400w/800w) — for the small tiles. */
   image: ResponsiveImage | null;
   /** Uncropped (≈1620w + original) — for the wide and the tall bento tiles. */
@@ -93,6 +96,8 @@ export function FeaturedProjects({ projects = [] }: { projects?: FeaturedProject
                   image={(useWide ? p.wideImage : p.image) || p.image || p.wideImage}
                   sizes={isBento ? bentoSizes[i] : gridSizes}
                   title={(lang === "en" && p.titleEn) || p.title}
+                  tagline={(lang === "en" && p.taglineEn) || p.tagline}
+                  lang={lang}
                   categoryLabel={categoryLabel(lang, p.category)}
                   aspectClass={isBento ? bentoAspect[i] : "aspect-[4/3]"}
                 />
@@ -110,6 +115,8 @@ function ProjectCard({
   image,
   sizes,
   title,
+  tagline,
+  lang,
   categoryLabel,
   aspectClass,
 }: {
@@ -117,6 +124,8 @@ function ProjectCard({
   image: ResponsiveImage | null;
   sizes: string;
   title: string;
+  tagline: string | null;
+  lang: string;
   categoryLabel: string;
   aspectClass: string;
 }) {
@@ -130,7 +139,7 @@ function ProjectCard({
           src={image.src}
           srcSet={image.srcSet}
           sizes={image.srcSet ? sizes : undefined}
-          alt={image.alt || title}
+          alt={altFor(image, lang, title)}
           loading="lazy"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -142,6 +151,7 @@ function ProjectCard({
       <div className="absolute inset-0 flex flex-col justify-end p-6">
         <span className="text-label text-gold mb-2">{categoryLabel}</span>
         <h3 className="text-title text-white font-bold">{title}</h3>
+        {tagline && <p className="mt-1.5 text-sm text-white/80">{tagline}</p>}
       </div>
     </Link>
   );

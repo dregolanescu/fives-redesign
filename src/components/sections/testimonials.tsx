@@ -4,10 +4,11 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
 
+// Quotes and roles live in translations.ts (same order). A missing role shows the company alone.
 const testimonialAuthors = [
-  { name: "Maria Popescu", company: "Banca Transilvania" },
-  { name: "Andrei Ionescu", company: "EventPro România" },
-  { name: "Elena Vasilescu", company: "Samsung România" },
+  { name: "Gigi Loghin", company: "Kick Off Events" },
+  { name: "Gabriel Constantinescu", company: "Publicis Groupe" },
+  { name: "Oana Drăgulinescu", company: "Quartz Media" },
 ];
 
 const fadeUp = {
@@ -59,17 +60,19 @@ export function Testimonials() {
               variants={fadeUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              className="p-8 border border-stone-200 rounded-lg hover:shadow-lg hover:border-gold/20 transition-all duration-300"
+              className="flex flex-col p-8 border border-stone-200 rounded-lg hover:shadow-lg hover:border-gold/20 transition-all duration-300"
             >
               <span className="text-5xl font-bold text-gold/30 leading-none mb-4 block">
                 &bdquo;
               </span>
               <p className="text-body text-stone-600 italic">{testimonial.quote}</p>
-              <div className="accent-line my-6" />
-              <p className="font-medium text-stone-900">{testimonialAuthors[index].name}</p>
-              <p className="text-sm text-stone-500">
-                {testimonial.role}, {testimonialAuthors[index].company}
-              </p>
+              <div className="mt-auto">
+                <div className="accent-line my-6" />
+                <p className="font-medium text-stone-900">{testimonialAuthors[index].name}</p>
+                <p className="text-sm text-stone-500">
+                  {[testimonial.role, testimonialAuthors[index].company].filter(Boolean).join(", ")}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -16,10 +16,10 @@ import { useConsent } from "@/lib/consent";
 import { COMPANY, displayPhone } from "@/lib/company";
 
 const socialLinks = [
-  { href: "https://www.facebook.com/FivesInternational", icon: Facebook, label: "Facebook" },
+  { href: "https://www.facebook.com/FivesInternational/", icon: Facebook, label: "Facebook" },
   { href: "https://www.instagram.com/fivesinternational/", icon: Instagram, label: "Instagram" },
-  { href: "https://www.linkedin.com/company/fivesinternational/", icon: Linkedin, label: "LinkedIn" },
-  { href: "https://www.youtube.com/@fivesinternational7241", icon: Youtube, label: "YouTube" },
+  { href: "https://www.linkedin.com/company/524146", icon: Linkedin, label: "LinkedIn" },
+  { href: "https://www.youtube.com/channel/UCgudivmfp7-yMToVhXrW00w", icon: Youtube, label: "YouTube" },
 ];
 
 export function Footer() {
@@ -48,7 +48,7 @@ export function Footer() {
             <div>
               <Image
                 src="/logo_website_fives_white.svg"
-                alt="FIVE'S Production"
+                alt="FIVE’S"
                 width={140}
                 height={36}
                 className="h-8 w-auto"
@@ -148,7 +148,7 @@ export function Footer() {
       <div className="border-t border-stone-800/60">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-stone-500">
-            &copy;{" "}{new Date().getFullYear()}{" "}by FIVE&apos;S International
+            &copy;{" "}{new Date().getFullYear()}{" "}by FIVE’S International
           </p>
           <nav className="flex flex-wrap items-center gap-4">
             {legalLinks.map((link) =>

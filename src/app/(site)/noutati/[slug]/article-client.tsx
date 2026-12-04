@@ -6,8 +6,15 @@ import Link from "next/link";
 import { Calendar, Clock, ArrowLeft, ArrowRight, ChevronLeft } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { LexicalRenderer } from "@/lib/lexical-renderer";
+import { articleCategoryLabel } from "@/lib/categories";
+import { LocalizedHead } from "@/components/localized-head";
+import type { LocalizedMeta } from "@/lib/page-meta";
 
 export type ArticleData = {
+  /** Tab title + meta description per language (CMS → SEO). */
+  meta: LocalizedMeta;
+  featuredImageAlt: string | null;
+  featuredImageAltEn: string | null;
   title: string;
   titleEn: string | null;
   slug: string;
@@ -75,11 +82,12 @@ export function ArticleClient({ article }: { article: ArticleData }) {
 
   return (
     <>
+      <LocalizedHead ro={article.meta.ro} en={article.meta.en} />
       {/* ── Cover Image ────────────────────────────────── */}
       <div data-theme="dark" className="relative min-h-[500px] h-[70vh] w-full overflow-hidden">
         <img
           src={heroSrc}
-          alt={title}
+          alt={(isEn && article.featuredImageAltEn) || article.featuredImageAlt || title}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none" />
@@ -113,7 +121,7 @@ export function ArticleClient({ article }: { article: ArticleData }) {
         >
           <motion.div variants={fadeUp} className="flex items-center gap-4 mb-6">
             <span className="inline-block text-label text-gold bg-gold-muted px-3 py-1 rounded-full">
-              {article.category}
+              {articleCategoryLabel(lang, article.category)}
             </span>
             <div className="flex items-center gap-4 text-sm text-stone-400">
               <span className="flex items-center gap-1.5">
