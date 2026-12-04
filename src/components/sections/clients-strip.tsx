@@ -5,35 +5,52 @@ import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
 
 /**
- * "Au lucrat cu noi" band on the homepage, between the recent projects and "De ce FIVE'S".
- * Order as approved by FIVE'S (04.12.2026).
+ * "Au lucrat cu noi" band on the homepage, between the recent projects and "De ce FIVE'S":
+ * a single row of client logos that drifts left in a loop (pauses on hover), grey until hovered.
+ * Styles: .clients-marquee* in globals.css.
  *
- * Each client shows its logo when `logo` is set (a file in /public/clients, ideally a
- * single-colour SVG or a transparent PNG); until then the name is set as a wordmark.
- * To add a logo: drop the file in /public/clients and fill in `logo` below.
+ * Order as approved by FIVE'S (04.12.2026). Logos are files in /public/clients:
+ *  - .svg: vector logos from Wikimedia Commons (public-domain wordmarks);
+ *  - .png: from the old fives.ro clients page (UNITER: the current one from uniter.ro), trimmed,
+ *    on plain white with no tile or frame. To be replaced with vector files when FIVE'S sends them.
+ * A client with `logo: null` is not shown yet: add its file (SVG, or PNG on a white or
+ * transparent background), then fill in `logo`, `w`, `h` (the file's own width and height)
+ * and `show` (the height it is displayed at, in px: about 30 for long wordmarks, more for
+ * emblems with small lettering, so every name stays readable).
  */
-type Client = { name: string; nameEn?: string; logo?: string };
+type Client = {
+  name: string;
+  nameEn?: string;
+  logo: string | null;
+  /** Variant shown when the site is in English (logos that contain a translated name). */
+  logoEn?: string;
+  w?: number;
+  h?: number;
+  show?: number;
+};
 
 const clients: Client[] = [
-  { name: "Red Bull" },
-  { name: "Samsung România", nameEn: "Samsung Romania" },
-  { name: "Dacia Renault" },
-  { name: "Visa" },
-  { name: "Danone" },
-  { name: "BAT" },
-  { name: "Faurecia" },
-  { name: "Opera Națională București", nameEn: "Bucharest National Opera" },
-  { name: "UNITER" },
-  { name: "Ringier România", nameEn: "Ringier Romania" },
-  { name: "Godmother" },
-  { name: "PGL Esports" },
-  { name: "Alexandrion Grup", nameEn: "Alexandrion Group" },
-  { name: "Bergenbier" },
-  { name: "Comisia Europeană", nameEn: "European Commission" },
-  { name: "Președinția României a Consiliului UE", nameEn: "Romanian Presidency of the EU Council" },
-  { name: "Make-A-Wish România", nameEn: "Make-A-Wish Romania" },
-  { name: "Hope and Homes for Children" },
+  { name: "Red Bull", logo: "/clients/red-bull.svg", w: 607, h: 147, show: 30 },
+  { name: "Samsung România", nameEn: "Samsung Romania", logo: "/clients/samsung.svg", w: 7051, h: 1080, show: 24 },
+  { name: "Dacia Renault", logo: "/clients/dacia.svg", w: 1875, h: 1024, show: 52 },
+  { name: "Visa", logo: "/clients/visa.svg", w: 1000, h: 325, show: 30 },
+  { name: "Danone", logo: "/clients/danone.png", w: 421, h: 188, show: 46 },
+  { name: "BAT", logo: "/clients/bat.svg", w: 378, h: 129, show: 36 },
+  { name: "Faurecia", logo: "/clients/faurecia.png", w: 400, h: 76, show: 28 },
+  { name: "Opera Națională București", nameEn: "Bucharest National Opera", logo: "/clients/opera-nationala-bucuresti.png", w: 159, h: 283, show: 92 },
+  { name: "UNITER", logo: "/clients/uniter.png", w: 295, h: 76, show: 46 },
+  { name: "Ringier România", nameEn: "Ringier Romania", logo: "/clients/ringier.svg", w: 638, h: 130, show: 30 },
+  { name: "Godmother", logo: null },
+  { name: "PGL Esports", logo: "/clients/pgl.png", w: 200, h: 87, show: 38 },
+  { name: "Alexandrion Grup", nameEn: "Alexandrion Group", logo: "/clients/alexandrion.png", w: 272, h: 170, show: 62 },
+  { name: "Bergenbier", logo: "/clients/bergenbier.png", w: 247, h: 121, show: 48 },
+  { name: "Comisia Europeană", nameEn: "European Commission", logo: "/clients/comisia-europeana-ro.svg", logoEn: "/clients/comisia-europeana-en.svg", w: 353, h: 245, show: 96 },
+  { name: "Președinția României a Consiliului UE", nameEn: "Romanian Presidency of the EU Council", logo: null },
+  { name: "Make-A-Wish România", nameEn: "Make-A-Wish Romania", logo: "/clients/make-a-wish.png", w: 285, h: 82, show: 36 },
+  { name: "Hope and Homes for Children", logo: "/clients/hope-and-homes-for-children.png", w: 271, h: 79, show: 40 },
 ];
+
+const withLogo = clients.filter((c) => c.logo);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -47,6 +64,36 @@ const fadeUp = {
     },
   }),
 };
+
+function LogoRow({ lang, copy = false }: { lang: string; copy?: boolean }) {
+  return (
+    <ul
+      className={`flex items-center shrink-0${copy ? " clients-marquee-copy" : ""}`}
+      aria-hidden={copy || undefined}
+    >
+      {withLogo.map((client) => {
+        const name = (lang === "en" && client.nameEn) || client.name;
+        const show = client.show || 40;
+        return (
+          <li key={client.name} className="shrink-0 px-7 md:px-10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={(lang === "en" && client.logoEn) || (client.logo as string)}
+              alt={copy ? "" : name}
+              title={copy ? undefined : name}
+              width={client.w}
+              height={client.h}
+              loading="lazy"
+              decoding="async"
+              style={{ height: show, width: "auto" }}
+              className="block max-w-none mix-blend-multiply grayscale contrast-125 opacity-70 hover:grayscale-0 hover:contrast-100 hover:opacity-100 transition duration-300"
+            />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function ClientsStrip() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -71,44 +118,27 @@ export function ClientsStrip() {
           variants={fadeUp}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-headline font-bold text-stone-900 mb-10 lg:mb-12"
+          className="text-headline font-bold text-stone-900 mb-12 lg:mb-14"
         >
           {t.clients.heading}
         </motion.h2>
-
-        <motion.ul
-          custom={2}
-          variants={fadeUp}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-l border-t border-stone-200"
-        >
-          {clients.map((client) => {
-            const name = (lang === "en" && client.nameEn) || client.name;
-            return (
-              <li
-                key={client.name}
-                className="flex items-center justify-center min-h-24 px-4 py-5 border-r border-b border-stone-200"
-              >
-                {client.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={client.logo}
-                    alt={name}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-10 w-auto max-w-[80%] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-300"
-                  />
-                ) : (
-                  <span className="text-center text-sm font-bold uppercase tracking-wide leading-snug text-stone-500">
-                    {name}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </motion.ul>
       </div>
+
+      <motion.div
+        custom={2}
+        variants={fadeUp}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        className="clients-marquee"
+      >
+        {/* Four copies, slid by half the track: enough logos to fill even an ultrawide screen with no gap. */}
+        <div className="clients-marquee-track">
+          <LogoRow lang={lang} />
+          <LogoRow lang={lang} copy />
+          <LogoRow lang={lang} copy />
+          <LogoRow lang={lang} copy />
+        </div>
+      </motion.div>
     </section>
   );
 }

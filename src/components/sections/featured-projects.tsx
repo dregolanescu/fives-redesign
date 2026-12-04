@@ -60,7 +60,8 @@ export function FeaturedProjects({ projects = [] }: { projects?: FeaturedProject
   const isBento = items.length === 4;
 
   return (
-    <section className="bg-white section-padding">
+    // No top padding: the section above (services) is white too and already ends with a full section gap.
+    <section className="bg-white pb-24 md:pb-32 lg:pb-40">
       <div className="container-wide">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
           <div>
