@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/payload";
 import { ogImage, originalImageUrl, wideImage } from "@/lib/media";
+import { withBrand } from "@/lib/page-meta";
 import { ProjectClient } from "./project-client";
 import { notFound } from "next/navigation";
 
@@ -18,7 +19,8 @@ export async function generateStaticParams() {
 }
 
 // SEO / social previews from the project's own SEO fields (CMS → SEO), with fallbacks.
-// Romanian fields only: the site has a single URL per page and Romanian is the default language.
+// Romanian fields here: the site has a single URL per page and Romanian is the default language.
+// The English SEO fields are applied in the browser when the visitor picks EN (see ProjectClient).
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   let p: Awaited<ReturnType<typeof getProjectBySlug>> | null = null;
@@ -29,10 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   if (!p) return {};
 
-  const baseTitle: string = (p.metaTitle || "").trim() || p.title || "";
   // Meta titles written in the CMS already end in "| FIVE'S"; plain titles get the suffix here.
   // (Absolute, because the section layout's own title stops the root "%s | FIVE'S" template.)
-  const title = /five['’]?s/i.test(baseTitle) ? baseTitle : `${baseTitle} | FIVE'S`;
+  const title = withBrand((p.metaTitle || "").trim() || p.title || "");
   const description: string | undefined =
     (p.metaDescription || "").trim() || (p.description || "").trim() || undefined;
   const image = ogImage(p.heroImage);
@@ -77,6 +78,18 @@ export default async function ProjectDetailPage({ params }: Props) {
     slug: p.slug,
     category: p.category || "",
     year: p.year || "",
+    meta: {
+      ro: {
+        title: withBrand((p.metaTitle || "").trim() || p.title || ""),
+        description: (p.metaDescription || "").trim() || (p.description || "").trim(),
+      },
+      en: {
+        title: withBrand((p.metaTitleEn || "").trim() || p.titleEn || (p.metaTitle || "").trim() || p.title || ""),
+        description:
+          (p.metaDescriptionEn || "").trim() || (p.descriptionEn || "").trim() ||
+          (p.metaDescription || "").trim() || (p.description || "").trim(),
+      },
+    },
     heroImage: wideImage(p.heroImage),
     title: p.title || "",
     titleEn: p.titleEn || null,

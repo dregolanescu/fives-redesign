@@ -13,8 +13,20 @@
 export type ResponsiveImage = {
   src: string;
   srcSet?: string;
+  /** Romanian alt text (Media → "Text alternativ"). */
   alt?: string;
+  /** English alt text (Media field `altEn`, added together with its DB column); falls back to `alt`. */
+  altEn?: string;
 };
+
+/** Alt text for the active language, falling back to the Romanian one, then to `fallback`. */
+export function altFor(
+  image: { alt?: string; altEn?: string } | null | undefined,
+  lang: string,
+  fallback = "",
+): string {
+  return (lang === "en" && image?.altEn) || image?.alt || fallback;
+}
 
 type SizeEntry = {
   url?: string | null;
@@ -24,6 +36,7 @@ type SizeEntry = {
 
 type MediaDoc = SizeEntry & {
   alt?: string | null;
+  altEn?: string | null;
   sizes?: Record<string, SizeEntry | null | undefined> | null;
 };
 
@@ -59,6 +72,7 @@ export function cardImage(media: unknown): ResponsiveImage | null {
     src: card?.url || doc.url,
     srcSet: card?.url ? buildSrcSet([thumbnail, card]) : undefined,
     alt: cleanAlt(doc.alt),
+    altEn: cleanAlt(doc.altEn),
   };
 }
 
@@ -72,6 +86,7 @@ export function wideImage(media: unknown): ResponsiveImage | null {
     src: hero?.url || doc.url,
     srcSet: buildSrcSet([hero, { url: doc.url, width: doc.width }]),
     alt: cleanAlt(doc.alt),
+    altEn: cleanAlt(doc.altEn),
   };
 }
 

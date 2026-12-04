@@ -155,7 +155,7 @@ export function Navbar() {
           >
             <Image
               src={isOverDark ? "/logo_website_fives_white.svg" : "/logo_website_fives_grey.svg"}
-              alt="FIVE'S Production"
+              alt="FIVE’S"
               width={140}
               height={36}
               className="h-8 md:h-9 w-auto transition-opacity duration-300"

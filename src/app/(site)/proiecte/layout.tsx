@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
+import { staticMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Proiecte",
-  description:
-    "Descoperiți portofoliul FIVE'S — proiecte de producție tehnică pentru festivaluri, evenimente corporate, concerte și lansări de produs în România și Europa.",
-};
+export const metadata: Metadata = staticMetadata("/proiecte");
 
 export default function ProiecteLayout({
   children,

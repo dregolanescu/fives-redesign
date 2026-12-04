@@ -4,7 +4,9 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { CookieBanner } from "@/components/cookie-banner";
 import { Providers } from "@/components/providers";
+import { StaticPageHead } from "@/components/localized-head";
 import { SITE_URL } from "@/lib/site";
+import { pageMeta } from "@/lib/page-meta";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -18,11 +20,10 @@ export const metadata: Metadata = {
   // Resolves relative URLs in page metadata (og:url etc.). Comes from NEXT_PUBLIC_SERVER_URL.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Performing events - FIVE'S",
+    default: pageMeta["/"].ro.title,
     template: "%s | FIVE'S",
   },
-  description:
-    "30+ years of technical event production excellence. Sound, lighting, video, and stage engineering across 4 countries.",
+  description: pageMeta["/"].ro.description,
   keywords: [
     "event production",
     "technical events",
@@ -52,6 +53,7 @@ export default function RootLayout({
     <html lang="ro" className={roboto.variable}>
       <body className="min-h-screen flex flex-col">
         <Providers>
+          <StaticPageHead />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

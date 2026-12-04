@@ -4,9 +4,10 @@
  * VAT-registry API on 29.10.2026 (FIVES INTERNATIONAL SRL, VAT payer).
  */
 export const COMPANY = {
-  name: "FIVE'S International S.R.L.",
-  brand: "FIVE'S International",
-  shortName: "FIVE'S",
+  // Typographic apostrophe: these appear in visible copy (legal pages).
+  name: "FIVE’S International S.R.L.",
+  brand: "FIVE’S International",
+  shortName: "FIVE’S",
   cui: "RO10239820",
   regCom: "J1998001491400",
   addressRo: "Bd. Timișoara nr. 173, Sector 6, București, România",

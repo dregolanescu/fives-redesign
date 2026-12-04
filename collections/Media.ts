@@ -23,7 +23,7 @@ export const Media: CollectionConfig = {
       type: 'text',
       label: 'Text alternativ',
       admin: {
-        description: 'Descrie imaginea în câteva cuvinte — apare când imaginea nu se încarcă și ajută la accesibilitate (SEO). Ex: „Sala FIVE\'S pregătită pentru eveniment"',
+        description: 'Descrie imaginea în câteva cuvinte: apare când imaginea nu se încarcă și ajută la accesibilitate (SEO). Ex: „Sala FIVE\'S pregătită pentru eveniment"',
       },
     },
     {

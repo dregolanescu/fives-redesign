@@ -43,7 +43,7 @@ export function CookiePolicyContent() {
           title: "What this site uses",
           body: (
             <>
-              <LegalCard title="Strictly necessary — always on, no consent needed">
+              <LegalCard title="Strictly necessary: always on, no consent needed">
                 <p>Without them the site cannot remember your choices or let editors log in.</p>
               </LegalCard>
               <LegalTable
@@ -54,12 +54,12 @@ export function CookiePolicyContent() {
                   [
                     <code key="n" className="whitespace-nowrap">payload-token</code>,
                     "Cookie",
-                    "Login to the admin panel — only for the site's editors, never for visitors",
+                    "Login to the admin panel (only for the site's editors, never for visitors)",
                     "For the editing session (expires after 2 hours)",
                   ],
                 ]}
               />
-              <LegalCard title="External content — only with your consent">
+              <LegalCard title="External content: only with your consent">
                 <p>
                   The Google Maps map on the contact page. If you show it, Google receives your IP address and may set
                   its own cookies, under its own rules (
@@ -83,7 +83,7 @@ export function CookiePolicyContent() {
               <LegalList
                 items={[
                   <>On your first visit you see a bar with three options: <strong>Accept all</strong>, <strong>Reject all</strong> and <strong>Customize</strong>. Nothing optional runs until you choose.</>,
-                  <>You can change your choice at any time from the <strong>Cookie settings</strong> link at the bottom of every page — withdrawing consent is as easy as giving it.</>,
+                  <>You can change your choice at any time from the <strong>Cookie settings</strong> link at the bottom of every page. Withdrawing consent is as easy as giving it.</>,
                   <>The map on the contact page can also be switched on directly with its <strong>Show map</strong> button, which saves your consent for external content.</>,
                   <>Your choice is kept for 12 months, after which we ask again.</>,
                 ]}
@@ -140,7 +140,7 @@ export function CookiePolicyContent() {
           title: "Ce folosește acest site",
           body: (
             <>
-              <LegalCard title="Strict necesare — mereu active, nu necesită acord">
+              <LegalCard title="Strict necesare: mereu active, nu necesită acord">
                 <p>Fără ele site-ul nu poate reține alegerile tale și nici nu le permite editorilor să se autentifice.</p>
               </LegalCard>
               <LegalTable
@@ -151,12 +151,12 @@ export function CookiePolicyContent() {
                   [
                     <code key="n" className="whitespace-nowrap">payload-token</code>,
                     "Cookie",
-                    "Autentificarea în panoul de administrare — doar pentru editorii site-ului, niciodată pentru vizitatori",
+                    "Autentificarea în panoul de administrare (doar pentru editorii site-ului, niciodată pentru vizitatori)",
                     "Pe durata sesiunii de lucru (expiră după 2 ore)",
                   ],
                 ]}
               />
-              <LegalCard title="Conținut extern — doar cu acordul tău">
+              <LegalCard title="Conținut extern: doar cu acordul tău">
                 <p>
                   Harta Google Maps de pe pagina de contact. Dacă o afișezi, Google primește adresa ta IP și poate
                   seta propriile cookie-uri, după regulile sale (
@@ -180,7 +180,7 @@ export function CookiePolicyContent() {
               <LegalList
                 items={[
                   <>La prima vizită vezi o bară cu trei opțiuni: <strong>Accept toate</strong>, <strong>Refuz toate</strong> și <strong>Personalizează</strong>. Nimic opțional nu pornește până nu alegi.</>,
-                  <>Îți poți schimba oricând alegerea din linkul <strong>Setări cookie</strong> din subsolul fiecărei pagini — retragerea acordului e la fel de simplă ca acordarea lui.</>,
+                  <>Îți poți schimba oricând alegerea din linkul <strong>Setări cookie</strong> din subsolul fiecărei pagini. Retragerea acordului e la fel de simplă ca acordarea lui.</>,
                   <>Harta de pe pagina de contact poate fi pornită și direct, din butonul <strong>Afișează harta</strong>, care salvează acordul pentru conținut extern.</>,
                   <>Alegerea se păstrează 12 luni, după care te întrebăm din nou.</>,
                 ]}

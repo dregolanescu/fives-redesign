@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
+import { staticMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Noutăți",
-  description:
-    "Ultimele noutăți din lumea producției tehnice de evenimente. Proiecte recente, tendințe din industrie și povești din culisele FIVE'S.",
-};
+export const metadata: Metadata = staticMetadata("/noutati");
 
 export default function NoutatiLayout({
   children,

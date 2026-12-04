@@ -40,7 +40,7 @@ export function TermsContent() {
           title: "Our services",
           body: (
             <p>
-              {COMPANY.brand} provides technical production services for events — sound, lighting, video
+              {COMPANY.brand} provides technical production services for events: sound, lighting, video
               and stage engineering. The information on this site is for presentation purposes only and is not a
               binding offer. No contracts are concluded and nothing is sold online: every commitment is agreed in
               contractual documents signed by both parties, and prices and equipment availability are confirmed
@@ -53,7 +53,7 @@ export function TermsContent() {
           title: "Intellectual property",
           body: (
             <p>
-              The content of this site — texts, images, graphics, logos, videos and audiovisual materials — belongs
+              The content of this site (texts, images, graphics, logos, videos and audiovisual materials) belongs
               to {COMPANY.name} or to its licensors and is protected by Romanian and international copyright law.
               Reproducing, distributing, modifying or using any material from this site for commercial purposes
               without prior written consent from {COMPANY.brand} is prohibited.
@@ -122,7 +122,7 @@ export function TermsContent() {
           title: "Serviciile noastre",
           body: (
             <p>
-              {COMPANY.brand} oferă servicii de producție tehnică pentru evenimente — sunet, lumini, video
+              {COMPANY.brand} oferă servicii de producție tehnică pentru evenimente: sunet, lumini, video
               și scenotehnică. Informațiile de pe acest site au rol de prezentare și nu reprezintă o ofertă fermă. Pe
               site nu se încheie contracte și nu se vinde nimic online: orice angajament se stabilește prin documente
               contractuale semnate de ambele părți, iar prețurile și disponibilitatea echipamentelor se confirmă în
@@ -135,7 +135,7 @@ export function TermsContent() {
           title: "Proprietate intelectuală",
           body: (
             <p>
-              Conținutul acestui site — texte, imagini, grafică, logo-uri, clipuri video și materiale audiovizuale —
+              Conținutul acestui site (texte, imagini, grafică, logo-uri, clipuri video și materiale audiovizuale)
               aparține {COMPANY.name} sau deținătorilor de licențe și este protejat de legislația română și
               internațională privind dreptul de autor. Este interzisă reproducerea, distribuirea, modificarea sau
               folosirea în scop comercial a oricărui material de pe site fără acordul scris prealabil al {COMPANY.brand}.

@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
+import { staticMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Despre noi",
-  description:
-    "Descoperiți povestea FIVE'S — peste 30 de ani de excelență în producția tehnică de evenimente. Sunet, lumini, video și scenotehnică pentru cele mai importante evenimente din România și Europa.",
-};
+export const metadata: Metadata = staticMetadata("/despre");
 
 export default function DespreLayout({
   children,

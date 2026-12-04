@@ -16,24 +16,22 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { COMPANY } from "@/lib/company";
 
 const capabilityIcons = [Volume2, Lightbulb, MonitorPlay, Layers];
 const capabilitySlugs = ["sunet", "lumini", "video", "scenotehnica"];
-const capabilityHighlights = [
-  ["L-Acoustics K2 / A15", "DiGiCo SD Series", "Shure Axient Digital"],
-  ["Robe ESPRITE / T1", "Ayrton Perseo", "grandMA3 Control"],
-  ["Barco UDX / UDM", "Disguise d3", "ROE Visual LED"],
-  ["Prolyte Structures", "CM Lodestar Motors", "Efecte speciale certificate"],
+
+// The three Managing Partners. `photo` is a file in /public/team (square, at least 400x400);
+// until the real portraits arrive, each card shows the partner's initials.
+const partners: Array<{ name: string; initials: string; photo: string | null }> = [
+  { name: "Sorin Dănescu", initials: "SD", photo: null },
+  { name: "Bogdan Kișescu", initials: "BK", photo: null },
+  { name: "Ionuț Dolănescu", initials: "ID", photo: null },
 ];
 
-const teamMemberNames = [
-  "Alexandru Popescu",
-  "Maria Ionescu",
-  "Cristian Dumitrescu",
-  "Elena Vasilescu",
-  "Andrei Marinescu",
-  "Diana Georgescu",
-];
+// Wide photo of the whole team on one of the stages built by FIVE'S, shown under the team paragraph.
+// Set to a file in /public/team (e.g. "/team/echipa-fives.jpg") once FIVE'S sends it; hidden while null.
+const TEAM_GROUP_PHOTO: string | null = null;
 
 const principleIcons = [Target, Handshake, Sparkles, Leaf];
 
@@ -89,6 +87,34 @@ function PageHero() {
   );
 }
 
+function LetterSection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const { t } = useLanguage();
+
+  return (
+    <section ref={ref} className="pb-8 md:pb-12">
+      <div className="container-wide">
+        <motion.figure
+          custom={0}
+          variants={fadeUp}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="max-w-3xl border-l-2 border-gold pl-6 md:pl-8"
+        >
+          <blockquote className="text-xl md:text-2xl font-light leading-relaxed text-stone-800">
+            {t.about.letter.body}
+          </blockquote>
+          <figcaption className="mt-6">
+            <p className="font-medium text-stone-900">{t.about.letter.signature}</p>
+            <p className="text-sm text-stone-500 mt-0.5">{t.about.letter.role}</p>
+          </figcaption>
+        </motion.figure>
+      </div>
+    </section>
+  );
+}
+
 function StorySection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
@@ -134,7 +160,7 @@ function StorySection() {
                 {/* Interactive 3D element (Spline export, isolated in /public) */}
                 <iframe
                   src="/3d/fives-coin/index.html"
-                  title="FIVE'S 3D"
+                  title="FIVE’S 3D"
                   loading="lazy"
                   scrolling="no"
                   className="absolute inset-0 w-full h-full"
@@ -175,7 +201,6 @@ function CapabilitiesSection() {
           {t.about.capabilities.items.map((cap, i) => {
             const Icon = capabilityIcons[i];
             const slug = capabilitySlugs[i];
-            const highlights = capabilityHighlights[i];
             return (
               <motion.div
                 key={cap.title}
@@ -188,7 +213,7 @@ function CapabilitiesSection() {
                 <h3 className="font-bold text-title text-stone-900 mb-3">{cap.title}</h3>
                 <p className="text-body text-stone-500 leading-relaxed mb-5">{cap.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {highlights.map((item) => (
+                  {cap.tags.map((item) => (
                     <span key={item} className="inline-block px-3 py-1 text-xs font-medium text-stone-600 bg-stone-100 rounded-full">
                       {item}
                     </span>
@@ -225,23 +250,63 @@ function TeamSection() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-3xl"
         >
-          {teamMemberNames.map((name, i) => (
-            <motion.div key={name} variants={staggerItem} className="text-center">
-              <div className="relative mx-auto w-28 h-28 mb-4">
+          {partners.map((partner) => (
+            <motion.div key={partner.name} variants={staggerItem} className="text-center">
+              <div className="relative mx-auto w-32 h-32 mb-4">
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-stone-200 to-stone-300">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-label text-stone-400 text-[10px]">Foto</span>
-                  </div>
+                  {partner.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={partner.photo}
+                      alt={`${partner.name}, ${t.about.team.role}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center" aria-hidden="true">
+                      <span className="text-2xl font-bold tracking-wide text-stone-500">{partner.initials}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="absolute inset-0 rounded-full border-2 border-transparent hover:border-gold/30 transition-colors duration-300" />
               </div>
-              <h3 className="font-bold text-sm font-medium text-stone-900">{name}</h3>
-              <p className="text-xs text-stone-500 mt-1">{t.about.team.memberRoles[i]}</p>
+              <h3 className="font-bold text-base text-stone-900">{partner.name}</h3>
+              <p className="text-sm text-stone-500 mt-1">{t.about.team.role}</p>
             </motion.div>
           ))}
         </motion.div>
+
+        <motion.p
+          custom={3}
+          variants={fadeUp}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="text-body text-stone-600 leading-relaxed max-w-3xl mt-12 lg:mt-16"
+        >
+          {t.about.team.more}
+        </motion.p>
+
+        {TEAM_GROUP_PHOTO && (
+          <motion.div
+            custom={4}
+            variants={fadeUp}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="mt-10 lg:mt-14 aspect-[21/9] rounded-2xl overflow-hidden bg-stone-100"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={TEAM_GROUP_PHOTO}
+              alt={t.about.team.groupAlt}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+        )}
       </div>
     </section>
   );
@@ -281,6 +346,78 @@ function ValuesSection() {
             );
           })}
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function ProcessSection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const { t } = useLanguage();
+
+  return (
+    <section ref={ref} className="section-padding">
+      <div className="container-wide">
+        <div className="max-w-2xl mb-12 lg:mb-16">
+          <motion.p custom={0} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"} className="text-label text-gold mb-4">
+            {t.about.process.label}
+          </motion.p>
+          <motion.h2 custom={1} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"} className="text-headline font-bold text-stone-900 mb-4">
+            {t.about.process.heading}
+          </motion.h2>
+          <motion.p custom={2} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"} className="text-body-lg text-stone-500">
+            {t.about.process.body}
+          </motion.p>
+        </div>
+
+        <motion.ol
+          variants={staggerContainer}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+        >
+          {t.about.process.steps.map((step, i) => (
+            <motion.li key={step.title} variants={staggerItem} className="border-t border-stone-200 pt-6">
+              <span className="block text-3xl font-bold text-gold mb-4" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-bold text-lg text-stone-900 mb-2">{step.title}</h3>
+              <p className="text-sm text-stone-500 leading-relaxed">{step.description}</p>
+            </motion.li>
+          ))}
+        </motion.ol>
+      </div>
+    </section>
+  );
+}
+
+function CareersSection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const { t } = useLanguage();
+
+  return (
+    <section ref={ref} className="section-padding-sm bg-stone-50">
+      <div className="container-wide">
+        <div className="max-w-3xl">
+          <motion.p custom={0} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"} className="text-label text-gold mb-4">
+            {t.about.careers.label}
+          </motion.p>
+          <motion.h2 custom={1} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"} className="text-headline font-bold text-stone-900 mb-6">
+            {t.about.careers.heading}
+          </motion.h2>
+          <motion.p custom={2} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"} className="text-body-lg text-stone-600">
+            {t.about.careers.bodyBefore}
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="font-medium text-stone-900 underline decoration-gold underline-offset-4 hover:text-gold-dark transition-colors duration-200"
+            >
+              {COMPANY.email}
+            </a>
+            {t.about.careers.bodyAfter}
+          </motion.p>
+        </div>
       </div>
     </section>
   );
@@ -350,11 +487,14 @@ export default function DespreNoiPage() {
   return (
     <>
       <PageHero />
+      <LetterSection />
       <StorySection />
       <CapabilitiesSection />
       <TeamSection />
       <ValuesSection />
+      <ProcessSection />
       <AffiliationsSection />
+      <CareersSection />
       <BottomCta />
     </>
   );

@@ -50,6 +50,16 @@ export const projectServiceLabels: Record<Lang, Record<string, string>> = {
   },
 };
 
+/** Display labels for the article categories (collections/Articles.ts). */
+export const articleCategoryLabels: Record<Lang, Record<string, string>> = {
+  ro: { Festival: "Festival", Corporate: "Corporate", Tehnologie: "Tehnologie", Companie: "Companie" },
+  en: { Festival: "Festival", Corporate: "Corporate", Tehnologie: "Technology", Companie: "Company" },
+};
+
+export function articleCategoryLabel(lang: Lang, value: string): string {
+  return articleCategoryLabels[lang]?.[value] || articleCategoryLabels.ro[value] || value;
+}
+
 export function categoryLabel(lang: Lang, value: string): string {
   return projectCategoryLabels[lang]?.[value] || projectCategoryLabels.ro[value] || value;
 }

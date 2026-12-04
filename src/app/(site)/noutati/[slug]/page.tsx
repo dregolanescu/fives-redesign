@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/payload";
 import { ogImage } from "@/lib/media";
+import { withBrand } from "@/lib/page-meta";
 import { ArticleClient } from "./article-client";
 import { notFound } from "next/navigation";
 
@@ -19,10 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   if (!a) return {};
 
-  const baseTitle: string = (a.metaTitle || "").trim() || a.title || "";
   // Meta titles written in the CMS already end in "| FIVE'S"; plain titles get the suffix here.
   // (Absolute, because the section layout's own title stops the root "%s | FIVE'S" template.)
-  const title = /five['’]?s/i.test(baseTitle) ? baseTitle : `${baseTitle} | FIVE'S`;
+  // Romanian here; the English SEO fields are applied in the browser when the visitor picks EN.
+  const title = withBrand((a.metaTitle || "").trim() || a.title || "");
   const description: string | undefined =
     (a.metaDescription || "").trim() || (a.excerpt || "").trim() || undefined;
   const image = ogImage(a.featuredImage);
@@ -73,7 +74,24 @@ export default async function ArticlePage({ params }: Props) {
   const prevArticle = currentIndex > 0 ? allArticles[currentIndex - 1] : null;
   const nextArticle = currentIndex < allArticles.length - 1 ? allArticles[currentIndex + 1] : null;
 
+  const doc = article as any;
+  const featured = doc.featuredImage && typeof doc.featuredImage === "object" ? doc.featuredImage : null;
+
   const articleData = {
+    meta: {
+      ro: {
+        title: withBrand((doc.metaTitle || "").trim() || doc.title || ""),
+        description: (doc.metaDescription || "").trim() || (doc.excerpt || "").trim(),
+      },
+      en: {
+        title: withBrand((doc.metaTitleEn || "").trim() || doc.titleEn || (doc.metaTitle || "").trim() || doc.title || ""),
+        description:
+          (doc.metaDescriptionEn || "").trim() || (doc.excerptEn || "").trim() ||
+          (doc.metaDescription || "").trim() || (doc.excerpt || "").trim(),
+      },
+    },
+    featuredImageAlt: (featured?.alt || "").trim() || null,
+    featuredImageAltEn: (featured?.altEn || "").trim() || null,
     title: article.title,
     titleEn: (article as any).titleEn || null,
     slug: article.slug,

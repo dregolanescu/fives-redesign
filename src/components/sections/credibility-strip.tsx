@@ -70,7 +70,7 @@ export function CredibilityStrip() {
     { value: 30, suffix: "+", label: t.credibility.years },
     { value: 500, suffix: "+", label: t.credibility.events },
     { value: 4, suffix: "M€", label: t.credibility.equipment },
-    { value: 40, suffix: "+", label: t.credibility.specialists },
+    { value: 30, suffix: "+", label: t.credibility.technicians },
     { value: 4, suffix: "", label: t.credibility.countries },
   ];
 
