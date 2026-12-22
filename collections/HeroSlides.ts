@@ -1,7 +1,9 @@
 import type { CollectionConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
+import { adminOnly } from './access'
 export const HeroSlides: CollectionConfig = {
   slug: 'hero-slides',
+  access: { delete: adminOnly },
   admin: { useAsTitle: 'headline', defaultColumns: ['headline','type','order','active'] },
   hooks: {
     afterChange: [({ doc }) => { try { revalidatePath('/') } catch {} return doc }],

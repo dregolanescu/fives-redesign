@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
+import { adminOnly } from './access'
 function slugify(t: string) {
   // "Gala - Alba Iulia" → "gala-alba-iulia" (not "gala---alba-iulia"); diacritics dropped.
   return t.toLowerCase().normalize('NFD').replace(/[^\w\s-]/g, '').trim()
@@ -7,6 +8,7 @@ function slugify(t: string) {
 }
 export const Articles: CollectionConfig = {
   slug: 'articles',
+  access: { delete: adminOnly },
   admin: { useAsTitle: 'title', defaultColumns: ['title','category','status','publishedDate'] },
   hooks: {
     beforeChange: [({ data }) => {

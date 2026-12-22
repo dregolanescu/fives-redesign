@@ -1,3 +1,4 @@
+import { createHash } from 'crypto'
 import { APIError } from 'payload'
 import type { Access, CollectionConfig, FieldAccess, PayloadRequest } from 'payload'
 
@@ -22,6 +23,21 @@ async function assertAnotherAdmin(req: PayloadRequest, excludeId: number | strin
   if (totalDocs === 0) {
     throw new APIError('Trebuie să rămână cel puțin un administrator.', 400, undefined, true)
   }
+}
+
+// Password-reset requests are open to anyone, so they are limited: per sender and per address.
+// Counters live in Payload's key-value store, keyed by a salted hash (never the IP or the email itself).
+const RESET_WINDOW_MS = 60 * 60 * 1000
+const RESET_MAX_PER_SENDER = 5
+const RESET_MAX_PER_ADDRESS = 3
+
+async function underResetLimit(req: PayloadRequest, kind: string, value: string, max: number): Promise<boolean> {
+  const key = `reset-limit:${kind}:${createHash('sha256').update(`${value}|${process.env.PAYLOAD_SECRET || ''}`).digest('hex').slice(0, 32)}`
+  const now = Date.now()
+  const current = await req.payload.kv.get<{ count: number; resetAt: number }>(key)
+  const next = !current || current.resetAt <= now ? { count: 1, resetAt: now + RESET_WINDOW_MS } : { count: current.count + 1, resetAt: current.resetAt }
+  await req.payload.kv.set(key, next)
+  return next.count <= max
 }
 
 const escapeHtml = (value: string) =>
@@ -137,6 +153,9 @@ export const Users: CollectionConfig = {
     unlock: adminOnly,
   },
   auth: {
+    // Five wrong passwords lock the account for 15 minutes; an administrator can unlock it sooner.
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
     forgotPassword: {
       generateEmailHTML: (args) => resetEmailHTML({ token: args?.token, user: args?.user }),
       generateEmailSubject: () => "Resetare parolă | FIVE'S Admin",
@@ -158,6 +177,26 @@ export const Users: CollectionConfig = {
     },
   ],
   hooks: {
+    beforeOperation: [
+      async ({ args, operation, req }) => {
+        if (operation !== 'forgotPassword') return args
+        let allowed = true
+        try {
+          const sender = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
+          const address = String((args as { data?: { email?: unknown } })?.data?.email ?? '').trim().toLowerCase()
+          const bySender = await underResetLimit(req, 'sender', sender, RESET_MAX_PER_SENDER)
+          const byAddress = address ? await underResetLimit(req, 'address', address, RESET_MAX_PER_ADDRESS) : true
+          allowed = bySender && byAddress
+        } catch (err) {
+          // A problem with the counter must not lock editors out of resetting their password.
+          req.payload.logger.error({ err }, "[FIVE'S] reset limit check failed")
+        }
+        if (!allowed) {
+          throw new APIError('Prea multe cereri de resetare a parolei. Încearcă din nou peste o oră.', 429, undefined, true)
+        }
+        return args
+      },
+    ],
     beforeChange: [
       async ({ data, operation, originalDoc, req }) => {
         if (operation === 'create') {

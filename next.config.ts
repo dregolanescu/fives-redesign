@@ -31,6 +31,9 @@ const siteCsp = [
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
+  // HTTPS only, for a year. Deliberately without includeSubDomains: fives.ro has other services
+  // (mail and whatever else its IT firm runs on subdomains) that this site must not affect.
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
