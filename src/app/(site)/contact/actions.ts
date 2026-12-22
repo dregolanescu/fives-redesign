@@ -1,9 +1,13 @@
 "use server";
 
 import { createHash } from "crypto";
+import { isIP } from "net";
+import { unstable_cache } from "next/cache";
 import { headers } from "next/headers";
+import { checkBotId } from "botid/server";
 import { getPayloadClient } from "@/lib/payload";
 import { COMPANY } from "@/lib/company";
+import { classifySubmission } from "@/lib/spam-filter";
 
 export type ContactResult =
   | { ok: true }
@@ -55,13 +59,47 @@ function block(value: unknown, max: number): string {
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 
-async function senderHash(): Promise<string> {
+type Sender = { ips: string[]; userAgent: string; ipHash: string };
+
+async function readSender(): Promise<Sender> {
   const h = await headers();
-  const ip = (h.get("x-forwarded-for") || "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
-  return createHash("sha256")
-    .update(`${ip}|${process.env.PAYLOAD_SECRET || ""}`)
+  const ips = [...new Set([(h.get("x-forwarded-for") || "").split(",")[0].trim(), (h.get("x-real-ip") || "").trim()])].filter(
+    (ip) => isIP(ip) !== 0,
+  );
+  const ipHash = createHash("sha256")
+    .update(`${ips[0] || "unknown"}|${process.env.PAYLOAD_SECRET || ""}`)
     .digest("hex")
     .slice(0, 32);
+  return { ips, userAgent: h.get("user-agent") || "", ipHash };
+}
+
+// Tor exit nodes, published by the Tor Project. Kept for 6 hours; if the list cannot be
+// loaded the rule is simply skipped, so a problem there never blocks a real message.
+const loadTorExitNodes = unstable_cache(
+  async (): Promise<string[]> => {
+    const res = await fetch("https://check.torproject.org/torbulkexitlist", {
+      signal: AbortSignal.timeout(4000),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`tor list: http ${res.status}`);
+    const ips = (await res.text())
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => isIP(l) !== 0);
+    if (ips.length < 100) throw new Error(`tor list: only ${ips.length} addresses`);
+    return ips;
+  },
+  ["contact-tor-exit-nodes-v1"],
+  { revalidate: 21600 },
+);
+
+async function torExitNodes(): Promise<ReadonlySet<string>> {
+  try {
+    return new Set(await loadTorExitNodes());
+  } catch (err) {
+    console.error("[contact] tor list unavailable", err);
+    return new Set();
+  }
 }
 
 function emailBodies(d: Omit<ContactInput, "website" | "elapsedMs">) {
@@ -122,6 +160,36 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
   // The raw values must fit too: a legitimate browser never exceeds the form's own maxLength.
   if (String(input.message ?? "").length > LIMITS.message * 2) return { ok: false, error: "validation" };
 
+  const sender = await readSender();
+  const ipHash = sender.ipHash;
+
+  // Bot check 1, Vercel BotID: was this sent from a real browser? Basic level only, which is free.
+  // If the check itself fails, the message goes on to the next checks instead of being lost.
+  try {
+    const verdict = await checkBotId({ advancedOptions: { checkLevel: "basic" } });
+    if (verdict.isBot) {
+      console.warn("[contact] blocked: botid", ipHash);
+      return { ok: false, error: "server" };
+    }
+  } catch (err) {
+    console.error("[contact] botid check failed", err);
+  }
+
+  // Bot check 2, the rules that hold on advahoo.ro: hand-written headers, random-letter text, Tor.
+  // A blocked sender sees the "write to us at office@fives.ro" error, so a person wrongly caught has a way through.
+  const rule = classifySubmission({
+    userAgent: sender.userAgent,
+    name: data.name,
+    company: data.company,
+    message: data.message,
+    ips: sender.ips,
+    torExitNodes: await torExitNodes(),
+  });
+  if (rule) {
+    console.warn(`[contact] blocked: ${rule}`, ipHash);
+    return { ok: false, error: "server" };
+  }
+
   let payload: Awaited<ReturnType<typeof getPayloadClient>>;
   try {
     payload = await getPayloadClient();
@@ -129,8 +197,6 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
     console.error("[contact] payload unavailable", err);
     return { ok: false, error: "server" };
   }
-
-  const ipHash = await senderHash();
 
   // Rate limits, counted on the stored messages. If the count itself fails, the message still goes through.
   try {
