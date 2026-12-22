@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, FormEvent } from "react";
+import { useEffect, useRef, useState, FormEvent } from "react";
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,9 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import { ConsentMap } from "@/components/consent-map";
 import { COMPANY, displayPhone } from "@/lib/company";
+import { sendContactMessage, type ContactResult } from "./actions";
+
+type ContactError = Extract<ContactResult, { ok: false }>["error"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -37,7 +41,15 @@ const staggerContainer = {
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [tipEveniment, setTipEveniment] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<ContactError | null>(null);
   const { t, lang } = useLanguage();
+
+  // When the form appeared: the server ignores submits that come faster than a person can type.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true, margin: "-50px" });
@@ -53,9 +65,32 @@ export default function ContactPage() {
     { icon: Clock, label: t.contact.info.hours, value: t.contact.info.hoursValue, href: null },
   ];
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    const fd = new FormData(e.currentTarget);
+    const field = (key: string) => String(fd.get(key) ?? "");
+    setSending(true);
+    setError(null);
+    try {
+      const result = await sendContactMessage({
+        name: field("name"),
+        company: field("company"),
+        email: field("email"),
+        phone: field("phone"),
+        projectType: t.contact.form.eventTypes.find((type) => type.toLowerCase() === tipEveniment) ?? "",
+        message: field("details"),
+        website: field("website"),
+        lang,
+        elapsedMs: shownAt.current ? Date.now() - shownAt.current : 0,
+      });
+      if (result.ok) setSubmitted(true);
+      else setError(result.error);
+    } catch {
+      setError("server");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -117,6 +152,12 @@ export default function ContactPage() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Honeypot: off-screen and skipped by keyboard and screen readers, so only bots fill it in. */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label htmlFor="website">Website</label>
+                    <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+
                   {/* Nume + Companie */}
                   <motion.div variants={fadeUp} className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
@@ -128,6 +169,9 @@ export default function ContactPage() {
                         name="name"
                         placeholder={t.contact.form.namePlaceholder}
                         required
+                        minLength={2}
+                        maxLength={120}
+                        autoComplete="name"
                         className="h-11 rounded-lg border-stone-200 focus-visible:border-gold focus-visible:ring-gold/30"
                       />
                     </div>
@@ -139,6 +183,8 @@ export default function ContactPage() {
                         id="company"
                         name="company"
                         placeholder={t.contact.form.companyPlaceholder}
+                        maxLength={160}
+                        autoComplete="organization"
                         className="h-11 rounded-lg border-stone-200 focus-visible:border-gold focus-visible:ring-gold/30"
                       />
                     </div>
@@ -156,6 +202,8 @@ export default function ContactPage() {
                         type="email"
                         placeholder={t.contact.form.emailPlaceholder}
                         required
+                        maxLength={200}
+                        autoComplete="email"
                         className="h-11 rounded-lg border-stone-200 focus-visible:border-gold focus-visible:ring-gold/30"
                       />
                     </div>
@@ -168,6 +216,8 @@ export default function ContactPage() {
                         name="phone"
                         type="tel"
                         placeholder={t.contact.form.phonePlaceholder}
+                        maxLength={40}
+                        autoComplete="tel"
                         className="h-11 rounded-lg border-stone-200 focus-visible:border-gold focus-visible:ring-gold/30"
                       />
                     </div>
@@ -200,19 +250,33 @@ export default function ContactPage() {
                       name="details"
                       placeholder={t.contact.form.detailsPlaceholder}
                       rows={4}
+                      maxLength={5000}
                       className="rounded-lg border-stone-200 focus-visible:border-gold focus-visible:ring-gold/30"
                     />
                   </motion.div>
 
                   {/* Submit */}
-                  <motion.div variants={fadeUp}>
+                  <motion.div variants={fadeUp} className="space-y-4">
+                    {error && (
+                      <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        {t.contact.form.errors[error]}
+                      </p>
+                    )}
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 bg-stone-900 text-white py-3.5 rounded-full text-sm font-medium hover:bg-stone-800 active:translate-y-px transition-all duration-200"
+                      disabled={sending}
+                      className="w-full inline-flex items-center justify-center gap-2 bg-stone-900 text-white py-3.5 rounded-full text-sm font-medium hover:bg-stone-800 active:translate-y-px transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Send className="w-4 h-4" />
-                      {t.contact.form.submit}
+                      {sending ? t.contact.form.sending : t.contact.form.submit}
                     </button>
+                    <p className="text-xs text-stone-500 text-center">
+                      {t.contact.form.privacyNote}{" "}
+                      <Link href="/confidentialitate" className="underline underline-offset-2 hover:text-stone-900">
+                        {t.contact.form.privacyLink}
+                      </Link>
+                      .
+                    </p>
                   </motion.div>
                 </form>
               )}

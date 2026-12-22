@@ -324,6 +324,14 @@ const ro = {
       detailsPlaceholder:
         "Descrie pe scurt evenimentul: data estimativă, locația, numărul de participanți, cerințele tehnice.",
       submit: "Trimite cererea",
+      sending: "Se trimite...",
+      privacyNote: "Folosim datele din formular doar ca să-ți răspundem. Detalii în",
+      privacyLink: "Politica de confidențialitate",
+      errors: {
+        validation: "Verifică numele și adresa de email, apoi încearcă din nou.",
+        rate: "Au fost trimise prea multe mesaje într-un timp scurt. Încearcă din nou puțin mai târziu sau scrie-ne la office@fives.ro.",
+        server: "Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne direct la office@fives.ro.",
+      },
       eventTypes: ["Corporate", "Conferință", "Festival", "Muzică live", "Artistic", "Sportiv", "Achiziție echipamente", "Altele"],
     },
     success: {
@@ -665,6 +673,14 @@ const en: typeof ro = {
       detailsPlaceholder:
         "Briefly describe your event: estimated date, location, number of attendees, technical requirements...",
       submit: "Send request",
+      sending: "Sending...",
+      privacyNote: "We use the details in this form only to reply to you. More in our",
+      privacyLink: "Privacy Policy",
+      errors: {
+        validation: "Please check your name and email address, then try again.",
+        rate: "Too many messages were sent in a short time. Please try again a little later or write to us at office@fives.ro.",
+        server: "Your message could not be sent. Please try again or write to us directly at office@fives.ro.",
+      },
       eventTypes: ["Corporate", "Conference", "Festival", "Live Music", "Artistic", "Sports", "Equipment purchase", "Other"],
     },
     success: {

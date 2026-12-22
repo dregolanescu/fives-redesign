@@ -25,4 +25,4 @@ export function displayPhone(lang: "ro" | "en") {
 }
 
 /** Date shown as "last updated" on the legal pages. */
-export const LEGAL_UPDATED = { ro: "31 octombrie 2026", en: "31 October 2026" } as const;
+export const LEGAL_UPDATED = { ro: "22 decembrie 2026", en: "22 December 2026" } as const;

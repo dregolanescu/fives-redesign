@@ -104,8 +104,8 @@ export function PrivacyPolicyContent() {
               <LegalList
                 items={[
                   <><strong>Vercel Inc.</strong> (USA): website hosting and image storage;</>,
-                  <><strong>Turso</strong>: the database behind the admin panel (editor accounts and site content);</>,
-                  <><strong>Resend</strong>: sending automated emails, such as password resets for editors;</>,
+                  <><strong>Turso</strong>: the database behind the admin panel (editor accounts, site content and a copy of the messages sent through the contact form);</>,
+                  <><strong>Resend</strong>: sending automated emails: the messages from the contact form, delivered to our inbox, and password resets for editors;</>,
                   <><strong>Google</strong>: only the map on the contact page and only if you choose to show it; Google acts as an independent controller for the data collected through the map.</>,
                 ]}
               />
@@ -245,8 +245,8 @@ export function PrivacyPolicyContent() {
               <LegalList
                 items={[
                   <><strong>Vercel Inc.</strong> (SUA): găzduirea site-ului și stocarea imaginilor;</>,
-                  <><strong>Turso</strong>: baza de date a panoului de administrare (conturile editorilor și conținutul site-ului);</>,
-                  <><strong>Resend</strong>: trimiterea emailurilor automate, de exemplu resetarea parolei pentru editori;</>,
+                  <><strong>Turso</strong>: baza de date a panoului de administrare (conturile editorilor, conținutul site-ului și o copie a mesajelor trimise prin formularul de contact);</>,
+                  <><strong>Resend</strong>: trimiterea emailurilor automate: mesajele din formularul de contact, livrate în căsuța noastră, și resetarea parolei pentru editori;</>,
                   <><strong>Google</strong>: doar harta de pe pagina de contact și doar dacă alegi să o afișezi; pentru datele colectate prin hartă, Google acționează ca operator independent.</>,
                 ]}
               />
