@@ -31,6 +31,8 @@ const siteCsp = [
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
+  // Strict-Transport-Security is not set here on purpose: Vercel already sends it for the site's
+  // domain (max-age of two years, without includeSubDomains, so fives.ro's other subdomains are untouched).
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
