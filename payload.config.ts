@@ -11,6 +11,7 @@ import { Media } from './collections/Media'
 import { Articles } from './collections/Articles'
 import { HeroSlides } from './collections/HeroSlides'
 import { Projects } from './collections/Projects'
+import { ContactMessages } from './collections/ContactMessages'
 import { HeroConfig } from './globals/HeroConfig'
 
 const filename = fileURLToPath(import.meta.url)
@@ -49,7 +50,7 @@ export default buildConfig({
       actions: ['@/components/admin/CurrentUser'],
     },
   },
-  collections: [Users, Media, Articles, HeroSlides, Projects],
+  collections: [Users, Media, Articles, HeroSlides, Projects, ContactMessages],
   globals: [HeroConfig],
   editor: lexicalEditor(),
   i18n: {
