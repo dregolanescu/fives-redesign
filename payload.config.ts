@@ -48,6 +48,8 @@ export default buildConfig({
     components: {
       // Top-right of the admin header: who is logged in (name/email + role).
       actions: ['@/components/admin/CurrentUser'],
+      // Top of the sidebar: clickable logo and a Dashboard link.
+      beforeNavLinks: ['@/components/admin/NavHome'],
     },
   },
   collections: [Users, Media, Articles, HeroSlides, Projects, ContactMessages],

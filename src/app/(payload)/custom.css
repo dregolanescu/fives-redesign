@@ -63,15 +63,21 @@
   border-right-color: var(--border) !important;
 }
 
-/* Logo — injected above scroll area */
-.nav__scroll::before {
-  content: "";
+/* Logo + Dashboard link at the top of the sidebar (src/components/admin/NavHome.tsx).
+   The logo is a real link now, so it leads to the dashboard like the one in the header. */
+.nav .fives-nav-home {
+  margin: 0 0 16px 0;
+}
+.nav .fives-nav-home__logo {
   display: block;
   width: 130px;
   height: 40px;
-  margin: 0 0 20px 0;
-  flex-shrink: 0;
+  margin: 0 0 16px 0;
   background: url("/logo_website_fives_white.svg") no-repeat left center / contain;
+}
+.nav .fives-nav-home__logo:focus-visible {
+  outline: 2px solid var(--fives-gold);
+  outline-offset: 4px;
 }
 
 /* Nav links */
