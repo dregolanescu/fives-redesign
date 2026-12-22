@@ -35,6 +35,7 @@ import { default as ActiveToggle } from '../../components/admin/ActiveToggle'
 import { default as ActiveCell } from '../../components/admin/ActiveCell'
 import { default as GalleryBulkUpload } from '../../components/admin/GalleryBulkUpload'
 import { default as CurrentUser } from '../../components/admin/CurrentUser'
+import { default as NavHome } from '../../components/admin/NavHome'
 
 /** @type {import('payload').ImportMap} */
 export const importMap = {
@@ -75,4 +76,5 @@ export const importMap = {
   "@/components/admin/ActiveCell#default": ActiveCell,
   "@/components/admin/GalleryBulkUpload#default": GalleryBulkUpload,
   "@/components/admin/CurrentUser#default": CurrentUser,
+  "@/components/admin/NavHome#default": NavHome,
 }
